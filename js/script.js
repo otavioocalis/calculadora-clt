@@ -1,5 +1,3 @@
-@charset "UTF-8";
-
 const PARAMETROS_TRABALHISTAS = {
   aliquotaFgts: 0.08,
   faixasInss: [
@@ -223,6 +221,9 @@ document.getElementById('btnCopiar').addEventListener('click', async () => {
 function zerarTela() {
   form.reset();
   salarioInput.value = '';
+  document.getElementById('motivo').selectedIndex = 0;
+  document.getElementById('aviso').selectedIndex = 0;
+  document.getElementById('feriasVencidas').checked = false;
   document.getElementById('resLiquido').textContent = formatarMoeda(0);
   document.getElementById('resFgtsTotal').textContent = formatarMoeda(0);
   document.getElementById('resFgtsSub').textContent = 'Saldo R$ 0,00 + Multa R$ 0,00';
@@ -313,5 +314,3 @@ modal.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && modal.classList.contains('open')) fecharModal();
 });
-
-atualizarTela();
