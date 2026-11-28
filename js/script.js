@@ -1,6 +1,5 @@
-// =========================================================================
-// 1. PARÂMETROS CENTRALIZADOS (Fácil de atualizar anualmente sem mexer na UI)
-// =========================================================================
+@charset "UTF-8";
+
 const PARAMETROS_TRABALHISTAS = {
   aliquotaFgts: 0.08,
   faixasInss: [
