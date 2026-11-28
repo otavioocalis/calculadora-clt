@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Rescisão CLT e Estimativa de FGTS</title>
+  <meta name="description" content="Simule sua rescisão trabalhista CLT e estime o saldo do FGTS com multa rescisória de forma rápida, clara e gratuita.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">GuiaCLT</a>
+      <nav>
+        <a href="#simulador">Rescisão e FGTS</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#comparativo">Tipos de saída</a>
+        <a href="#privacidade">Privacidade e Termos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Calculadora de Rescisão CLT e Estimativa de FGTS</h1>
+      <p>Simule quanto você recebe na saída e veja a projeção do seu fundo de garantia em segundos.</p>
+    </section>
+
+    <section id="simulador" class="calculator-grid">
+      <!-- Coluna 1: Formulário -->
+      <div class="card">
+        <h2 class="card-title">Dados do contrato</h2>
+        <form id="rescisaoForm" autocomplete="off">
+          <div class="form-group">
+            <label for="salario">Salário bruto mensal (R$)</label>
+            <input type="text" id="salario" value="" placeholder="0,00" inputmode="numeric" required>
+          </div>
+
+          <div class="form-row form-group">
+            <div>
+              <label for="admissao">Data de admissão</label>
+              <input type="date" id="admissao" value="" required>
+            </div>
+            <div>
+              <label for="saida">Data de saída</label>
+              <input type="date" id="saida" value="" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="motivo">Motivo da saída</label>
+            <select id="motivo">
+              <option value="" selected disabled>Selecione o motivo</option>
+              <option value="sem_justa_causa">Demissão sem justa causa</option>
+              <option value="pedido_demissao">Pedido de demissão</option>
+              <option value="acordo">Acordo entre empresa e trabalhador (Art. 484-A)</option>
+              <option value="termino_contrato">Término de contrato de experiência</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="aviso">Aviso prévio</label>
+            <select id="aviso">
+              <option value="indenizado">Indenizado (empresa paga sem trabalhar)</option>
+              <option value="trabalhado">Trabalhado</option>
+              <option value="nao_cumprido">Não cumprido (descontado no pedido)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="feriasVencidas">
+              Possuo 1 período de férias vencidas (não gozadas)
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">Calcular Rescisão e FGTS</button>
+        </form>
+      </div>
+
+      <!-- Coluna 2: Resultado -->
+      <div class="card" aria-live="polite">
+        <h2 class="card-title">Resultado estimado</h2>
+
+        <div class="summary-boxes">
+          <div class="summary-box net">
+            <div class="summary-label">Líquido na rescisão</div>
+            <div class="summary-value" id="resLiquido">R$ 0,00</div>
+            <div class="summary-sub">Pago pela empresa</div>
+          </div>
+          <div class="summary-box fgts">
+            <div class="summary-label">FGTS + Multa estimada</div>
+            <div class="summary-value" id="resFgtsTotal">R$ 0,00</div>
+            <div class="summary-sub" id="resFgtsSub">Depósitos + multa</div>
+          </div>
+        </div>
+
+        <table class="breakdown-table">
+          <tbody id="tabelaVerbas"></tbody>
+        </table>
+
+        <div class="rights-badges" id="badgesDireitos"></div>
+
+        <div class="card-actions">
+          <button type="button" class="btn-secondary" id="btnCopiar">Copiar resumo</button>
+          <button type="button" class="btn-secondary" id="btnLimpar">Restaurar exemplo</button>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- Conteúdo explicativo para SEO e aprovação no AdSense -->
+    <section id="como-funciona" class="guide-section">
+      <h2>Como cada verba é calculada na prática</h2>
+      <div class="guide-grid">
+        <article class="guide-item">
+          <h3>Saldo de salário</h3>
+          <p>Corresponde aos dias trabalhados no mês da demissão. Divide-se o salário bruto por 30 e multiplica-se pelos dias trabalhados no mês de saída.</p>
+        </article>
+        <article class="guide-item">
+          <h3>13º e Férias proporcionais</h3>
+          <p>Cada mês com 15 dias ou mais trabalhados conta como 1/12 avos. Nas férias, soma-se obrigatoriamente o adicional constitucional de 1/3.</p>
+        </article>
+        <article class="guide-item">
+          <h3>FGTS e Multa rescisória</h3>
+          <p>A empresa deposita 8% do salário bruto todo mês. Na demissão sem justa causa, paga multa de 40% sobre o saldo; no acordo legal, a multa é de 20%.</p>
+        </article>
+      </div>
+
+      <h2 id="comparativo" style="margin-top: 12px;">Comparativo rápido por tipo de saída</h2>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Modalidade</th>
+              <th>Multa FGTS</th>
+              <th>Saque FGTS</th>
+              <th>Seguro-Desemprego</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sem justa causa</td>
+              <td>40%</td>
+              <td>Sim (100%)</td>
+              <td>Sim (conforme tempo)</td>
+            </tr>
+            <tr>
+              <td>Pedido de demissão</td>
+              <td>Não há</td>
+              <td>Não libera</td>
+              <td>Não tem direito</td>
+            </tr>
+            <tr>
+              <td>Acordo (Art. 484-A)</td>
+              <td>20%</td>
+              <td>Até 80% do saldo</td>
+              <td>Não tem direito</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Seções institucionais completas -->
+    <section class="legal-pages-section" aria-label="Informações legais e institucionais">
+      <article id="privacidade" class="legal-card">
+        <h2>Política de Privacidade</h2>
+        <p>Esta Política de Privacidade descreve como o <strong>GuiaCLT</strong> trata informações quando você utiliza nossas calculadoras e conteúdos informativos, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
+        <h3>1. Dados inseridos nas simulações</h3>
+        <p>Os valores de salário, datas e demais informações digitadas nas calculadoras são processados localmente no seu navegador para gerar as estimativas. Não exigimos cadastro nem armazenamos seus dados salariais em banco de dados próprio.</p>
+        <h3>2. Cookies e publicidade (Google AdSense)</h3>
+        <p>Utilizamos cookies e identificadores anônimos para entender o desempenho das páginas e exibir anúncios por meio do Google AdSense. O Google e parceiros podem usar cookies para veicular anúncios com base em visitas anteriores a este ou a outros sites. Você pode gerenciar preferências de anúncios nas configurações de anúncios do Google ou ajustar os cookies no seu navegador.</p>
+      </article>
+
+      <article id="termos" class="legal-card">
+        <h2>Termos de Uso e Aviso Legal</h2>
+        <p>Ao acessar o <strong>GuiaCLT</strong>, você concorda em utilizar a ferramenta apenas para fins informativos e educativos.</p>
+        <h3>1. Natureza educativa das estimativas</h3>
+        <p>Os cálculos de rescisão, INSS, IRRF, férias, 13º salário e estimativa de FGTS seguem parâmetros gerais da legislação trabalhista (CLT). Valores reais podem variar conforme convenção ou acordo coletivo da categoria, adicionais (horas extras, noturno, insalubridade, periculosidade), faltas, adiantamentos, pensão alimentícia e conferência oficial do empregador ou contador.</p>
+        <h3>2. Isenção de responsabilidade profissional</h3>
+        <p>O conteúdo deste site não constitui consultoria jurídica, contábil ou trabalhista. Em caso de dúvida específica ou divergência no termo de rescisão, procure um profissional habilitado, sindicato ou órgão competente.</p>
+      </article>
+
+      <article id="sobre" class="legal-card">
+        <h2>Sobre o Projeto</h2>
+        <p>O <strong>GuiaCLT</strong> foi criado para ajudar trabalhadores com carteira assinada a entenderem seus direitos e simularem cenários de rescisão e FGTS de forma simples, direta e sem complicação.</p>
+      </article>
+
+      
+    </section>
+
+    <footer>
+      <p><strong>Aviso educativo:</strong> Os valores apresentados são estimativas baseadas nas regras gerais da CLT. Adicionais variáveis, faltas, horas extras, convenções coletivas e tabelas vigentes de INSS/IRRF podem alterar o valor final da homologação.</p>
+      <div class="footer-links">
+        <button type="button" class="footer-trigger" data-modal="privacidade">Política de Privacidade (Modal)</button>
+        <button type="button" class="footer-trigger" data-modal="termos">Termos de Uso (Modal)</button>
+        <button type="button" class="footer-trigger" data-modal="sobre">Sobre (Modal)</button>
+        <button type="button" class="footer-trigger" data-modal="contato">Contato (Modal)</button>
+        <a href="#privacidade">Ir para seção Privacidade</a>
+        <a href="#termos">Ir para seção Termos</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal reutilizável -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Título</h2>
+        <button type="button" class="modal-close" id="btnFecharModal" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <a href="#privacidade" id="modalSectionLink">Ver página completa na seção</a>
+        <button type="button" class="btn-secondary btn-modal-ok" id="btnOkModal">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
